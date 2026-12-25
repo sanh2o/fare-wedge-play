@@ -90,10 +90,21 @@ def _ring_signed_area_and_centroid(pts: np.ndarray) -> tuple[float, float, float
     return signed_a, cx, cy
 
 
+def ring_turn(ring: list[list[float]]) -> float:
+    """Signed area of a closed ring in square degrees (negative = clockwise), taken from its first corner so tiny rings keep their sign."""
+    x0, y0 = ring[0]
+    return 0.5 * sum((a[0] - x0) * (b[1] - y0) - (b[0] - x0) * (a[1] - y0) for a, b in zip(ring, ring[1:]))
+
+
 def _simplify_ring(lon_lat: np.ndarray, tol_deg: float = 0.00045, max_pts: int = 120) -> list[list[float]]:
-    """Lightweight stride + tolerance simplification keeping rings closed for web GeoJSON."""
+    """Lightweight stride + tolerance simplification for web GeoJSON.
+
+    Every ring returned is closed and runs the same way round as the source. d3-geo reads a ring that runs the other
+    way as the whole globe except that ring: seven tiny islets turned around that way used to hide the whole map.
+    """
+    full = [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in lon_lat]
     if len(lon_lat) <= 4:
-        return [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in lon_lat]
+        return full
     kept = [lon_lat[0]]
     tol2 = tol_deg * tol_deg
     for idx in range(1, len(lon_lat) - 1):
@@ -105,14 +116,14 @@ def _simplify_ring(lon_lat: np.ndarray, tol_deg: float = 0.00045, max_pts: int =
     if len(kept) > max_pts:
         step = max(1, math.ceil(len(kept) / max_pts))
         sub = kept[::step]
-        if not np.allclose(sub[-1], kept[0]):
+        if not np.array_equal(sub[-1], kept[0]):
             sub.append(kept[0])
         kept = sub
-    if len(kept) < 4:
-        return [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in lon_lat[:3]] + [
-            [round(float(lon_lat[0, 0]), 5), round(float(lon_lat[0, 1]), 5)]
-        ]
-    return [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in kept]
+    ring = [[round(float(p[0]), 5), round(float(p[1]), 5)] for p in kept]
+    # Smaller than the tolerance, or turned around by it: keep every corner instead.
+    if len(ring) < 4 or ring_turn(ring) * ring_turn(full) <= 0.0:
+        return full
+    return ring
 
 
 def haversine_miles_matrix(lon_deg: np.ndarray, lat_deg: np.ndarray) -> np.ndarray:

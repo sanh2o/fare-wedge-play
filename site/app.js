@@ -27,15 +27,16 @@
   function setupTabs() {
     const btns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".tab-panel");
-    btns.forEach((b) => {
-      b.addEventListener("click", () => {
-        btns.forEach((x) => x.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        b.classList.add("active");
-        const target = document.getElementById(b.dataset.tab);
-        if (target) target.classList.add("active");
-      });
-    });
+    const show = (id) => {
+      if (![...btns].some((b) => b.dataset.tab === id)) return;
+      btns.forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      panels.forEach((p) => p.classList.toggle("active", p.id === id));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+    // An address such as #tab-map opens that tab.
+    const fromAddress = () => show(window.location.hash.slice(1));
+    window.addEventListener("hashchange", fromAddress);
+    fromAddress();
   }
 
   function renderBridgeChart(data) {

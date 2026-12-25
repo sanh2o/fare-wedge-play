@@ -75,6 +75,21 @@ def test_verdicts_disclaimer_csp_and_no_binaries() -> None:
         assert list(ROOT.rglob(ext)) == []
 
 
+def test_zone_outlines_are_closed_and_clockwise() -> None:
+    # d3-geo reads an outline that runs counter-clockwise as the whole globe, which would hide the map.
+    raw = (ROOT / "site" / "data" / "zones_263.geojson").read_bytes()
+    assert raw == (ROOT / "data" / "zones_263.geojson").read_bytes()
+    features = json.loads(raw)["features"]
+    assert len(features) == 263
+    for feature in features:
+        assert feature["geometry"]["coordinates"], feature["id"]
+        for (ring,) in feature["geometry"]["coordinates"]:
+            assert len(ring) >= 4 and ring[0] == ring[-1], feature["id"]
+            x0, y0 = ring[0]
+            turn = sum((a[0] - x0) * (b[1] - y0) - (b[0] - x0) * (a[1] - y0) for a, b in zip(ring, ring[1:]))
+            assert turn < 0.0, feature["id"]
+
+
 def test_sha256sums_pass() -> None:
     res = subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=ROOT, capture_output=True, text=True)
     assert res.returncode == 0, res.stderr + res.stdout

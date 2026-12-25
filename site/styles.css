@@ -272,12 +272,18 @@ h3 {
 }
 
 .controls label {
+  max-width: 100%;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--masthead);
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+select {
+  max-width: 100%;
+  min-width: 0;
 }
 
 select, input[type="range"] {
@@ -325,6 +331,13 @@ select, input[type="range"] {
 .zone-path:hover {
   stroke: var(--masthead);
   stroke-width: 1.4;
+}
+
+@media (max-width: 900px) {
+  .map-svg {
+    height: auto;
+    aspect-ratio: 700 / 520;
+  }
 }
 
 table {
