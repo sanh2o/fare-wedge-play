@@ -1,0 +1,52 @@
+{
+  "prereg_v1_sha256": "8c9ff4449eb51e7be6b3255968600d9e02111fa2912640fff533bc801714ca8f",
+  "generated_utc": "2026-12-25T06:40:55.368605+00:00",
+  "verdicts": {
+    "H1": {
+      "verdict": "FALSIFIED",
+      "pickup_wait_p50_change_pct": -10.376,
+      "pickup_wait_p50_threshold": ">= 10.0%",
+      "outer_wait_p90_change_pct": -26.426,
+      "outer_wait_p90_threshold": ">= 15.0%",
+      "driver_hr_iqr_m1": 9.6069,
+      "driver_hr_iqr_m2": 9.0804,
+      "driver_hr_iqr_widened": false
+    },
+    "H2": {
+      "verdict": "FALSIFIED",
+      "H2a_pass": true,
+      "H2a_take_rate_iqr_cut_pct": 85.987,
+      "H2a_served_trips_pct_of_m2": 100.124,
+      "H2b_pass": false,
+      "H2b_outer_wait_p50_cut_pct": 1.314,
+      "H2b_served_trips_pct_of_m2": 100.837,
+      "H2c_pass": false,
+      "H2c_outer_driver_hr_p75": 29.9348,
+      "H2c_manhattan_driver_hr_p25": 33.2982
+    },
+    "H3": {
+      "verdict": "FALSIFIED",
+      "H3a_pass": true,
+      "H3a_deadhead_hr_cut_pct": 50.274,
+      "H3a_wait_p50_cut_pct": 49.517,
+      "H3b_pass": false,
+      "H3b_rider_fare_cut_pct": 6.157,
+      "H3b_driver_hr_p50_lift_pct": 30.584,
+      "H3b_served_trips_pct_of_m2": 111.914,
+      "H3c_pass": false,
+      "H3c_sobol_h3b_passes": 25,
+      "H3c_sobol_total": 64
+    }
+  },
+  "sobol_summary": {
+    "n_points": 64,
+    "all_converged": 64,
+    "h1_passes": 0,
+    "h3a_passes": 64,
+    "h3b_passes": 25,
+    "median_h3a_dh_cut_pct": 49.863,
+    "median_h3a_wait_cut_pct": 48.506,
+    "median_h3b_fare_cut_pct": 6.558,
+    "median_h3b_drv_lift_pct": 32.68
+  }
+}

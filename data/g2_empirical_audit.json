@@ -1,0 +1,1014 @@
+{
+  "generated_utc": "2026-12-25T06:14:47.149837+00:00",
+  "total_valid_trips": 292539009,
+  "matched_may_series": [
+    {
+      "operator": "HV0003",
+      "ym": "2019-05",
+      "era": "E1_ratecard_2019",
+      "trips": 15413698,
+      "rider_ex_tip_usd": 19.6346,
+      "driver_pay_usd": 15.6812,
+      "platform_wedge_usd": 0.6928,
+      "statutory_usd": 3.2606,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 0.4679,
+      "agg_take_pct": 4.231,
+      "take_rate_p50": 0.0934,
+      "take_rate_iqr": 0.3559,
+      "share_negative_wedge": 0.3761,
+      "pickup_wait_p50_sec": 252.0,
+      "match_scene_p50_sec": 131.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2021-05",
+      "era": "E2_rebound_2021",
+      "trips": 10425807,
+      "rider_ex_tip_usd": 25.3148,
+      "driver_pay_usd": 17.6179,
+      "platform_wedge_usd": 3.4321,
+      "statutory_usd": 4.2648,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 0.6342,
+      "agg_take_pct": 16.305,
+      "take_rate_p50": 0.1829,
+      "take_rate_iqr": 0.2207,
+      "share_negative_wedge": 0.1793,
+      "pickup_wait_p50_sec": 319.0,
+      "match_scene_p50_sec": 263.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2022-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 12759229,
+      "rider_ex_tip_usd": 29.4021,
+      "driver_pay_usd": 19.4781,
+      "platform_wedge_usd": 4.7549,
+      "statutory_usd": 5.169,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.0481,
+      "agg_take_pct": 19.622,
+      "take_rate_p50": 0.2061,
+      "take_rate_iqr": 0.2085,
+      "share_negative_wedge": 0.1368,
+      "pickup_wait_p50_sec": 296.0,
+      "match_scene_p50_sec": 238.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2023-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 13695875,
+      "rider_ex_tip_usd": 29.333,
+      "driver_pay_usd": 19.2545,
+      "platform_wedge_usd": 5.0227,
+      "statutory_usd": 5.0557,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.0862,
+      "agg_take_pct": 20.689,
+      "take_rate_p50": 0.2311,
+      "take_rate_iqr": 0.2158,
+      "share_negative_wedge": 0.1289,
+      "pickup_wait_p50_sec": 251.0,
+      "match_scene_p50_sec": 196.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2024-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 14909049,
+      "rider_ex_tip_usd": 30.2914,
+      "driver_pay_usd": 19.3603,
+      "platform_wedge_usd": 5.8548,
+      "statutory_usd": 5.0763,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.101,
+      "agg_take_pct": 23.22,
+      "take_rate_p50": 0.2484,
+      "take_rate_iqr": 0.2609,
+      "share_negative_wedge": 0.1146,
+      "pickup_wait_p50_sec": 230.0,
+      "match_scene_p50_sec": 174.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2025-05",
+      "era": "E4_cbd_congestion_2025_2026",
+      "trips": 14319820,
+      "rider_ex_tip_usd": 32.139,
+      "driver_pay_usd": 20.3418,
+      "platform_wedge_usd": 6.2677,
+      "statutory_usd": 5.5295,
+      "cbd_fee_usd": 0.4966,
+      "tips_diag_usd": 1.0826,
+      "agg_take_pct": 23.554,
+      "take_rate_p50": 0.2587,
+      "take_rate_iqr": 0.3061,
+      "share_negative_wedge": 0.1629,
+      "pickup_wait_p50_sec": 252.0,
+      "match_scene_p50_sec": 197.0
+    },
+    {
+      "operator": "HV0003",
+      "ym": "2026-05",
+      "era": "E4_cbd_congestion_2025_2026",
+      "trips": 14654485,
+      "rider_ex_tip_usd": 32.7444,
+      "driver_pay_usd": 20.6961,
+      "platform_wedge_usd": 6.3495,
+      "statutory_usd": 5.6988,
+      "cbd_fee_usd": 0.4985,
+      "tips_diag_usd": 1.1706,
+      "agg_take_pct": 23.477,
+      "take_rate_p50": 0.2428,
+      "take_rate_iqr": 0.2803,
+      "share_negative_wedge": 0.1568,
+      "pickup_wait_p50_sec": 261.0,
+      "match_scene_p50_sec": 207.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2019-05",
+      "era": "E1_ratecard_2019",
+      "trips": 4450692,
+      "rider_ex_tip_usd": 21.1419,
+      "driver_pay_usd": 12.1061,
+      "platform_wedge_usd": 5.5305,
+      "statutory_usd": 3.5054,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 0.9014,
+      "agg_take_pct": 31.358,
+      "take_rate_p50": 0.2458,
+      "take_rate_iqr": 0.3139,
+      "share_negative_wedge": 0.0727,
+      "pickup_wait_p50_sec": 261.0,
+      "match_scene_p50_sec": 784.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2021-05",
+      "era": "E2_rebound_2021",
+      "trips": 3673597,
+      "rider_ex_tip_usd": 26.79,
+      "driver_pay_usd": 16.4161,
+      "platform_wedge_usd": 5.8204,
+      "statutory_usd": 4.5535,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 0.9416,
+      "agg_take_pct": 26.175,
+      "take_rate_p50": 0.2923,
+      "take_rate_iqr": 0.2305,
+      "share_negative_wedge": 0.0976,
+      "pickup_wait_p50_sec": 334.0,
+      "match_scene_p50_sec": 542.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2022-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 4638737,
+      "rider_ex_tip_usd": 27.9043,
+      "driver_pay_usd": 17.2731,
+      "platform_wedge_usd": 5.8025,
+      "statutory_usd": 4.8288,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.1368,
+      "agg_take_pct": 25.146,
+      "take_rate_p50": 0.2507,
+      "take_rate_iqr": 0.2225,
+      "share_negative_wedge": 0.0861,
+      "pickup_wait_p50_sec": 323.0,
+      "match_scene_p50_sec": 533.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2023-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 5305978,
+      "rider_ex_tip_usd": 26.6393,
+      "driver_pay_usd": 18.1855,
+      "platform_wedge_usd": 3.8078,
+      "statutory_usd": 4.6461,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.0875,
+      "agg_take_pct": 17.313,
+      "take_rate_p50": 0.2052,
+      "take_rate_iqr": 0.1972,
+      "share_negative_wedge": 0.1115,
+      "pickup_wait_p50_sec": 285.0,
+      "match_scene_p50_sec": 364.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2024-05",
+      "era": "E3_upfront_transition_2022_2024",
+      "trips": 4919320,
+      "rider_ex_tip_usd": 29.9915,
+      "driver_pay_usd": 19.3364,
+      "platform_wedge_usd": 5.6309,
+      "statutory_usd": 5.0243,
+      "cbd_fee_usd": 0.0,
+      "tips_diag_usd": 1.2362,
+      "agg_take_pct": 22.553,
+      "take_rate_p50": 0.2601,
+      "take_rate_iqr": 0.1892,
+      "share_negative_wedge": 0.0629,
+      "pickup_wait_p50_sec": 256.0,
+      "match_scene_p50_sec": 334.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2025-05",
+      "era": "E4_cbd_congestion_2025_2026",
+      "trips": 5794102,
+      "rider_ex_tip_usd": 29.0615,
+      "driver_pay_usd": 19.227,
+      "platform_wedge_usd": 4.6926,
+      "statutory_usd": 5.142,
+      "cbd_fee_usd": 0.5416,
+      "tips_diag_usd": 1.1669,
+      "agg_take_pct": 19.618,
+      "take_rate_p50": 0.2096,
+      "take_rate_iqr": 0.2024,
+      "share_negative_wedge": 0.0997,
+      "pickup_wait_p50_sec": 267.0,
+      "match_scene_p50_sec": 230.0
+    },
+    {
+      "operator": "HV0005",
+      "ym": "2026-05",
+      "era": "E4_cbd_congestion_2025_2026",
+      "trips": 6448796,
+      "rider_ex_tip_usd": 29.953,
+      "driver_pay_usd": 19.2918,
+      "platform_wedge_usd": 5.7266,
+      "statutory_usd": 4.9346,
+      "cbd_fee_usd": 0.4522,
+      "tips_diag_usd": 1.2589,
+      "agg_take_pct": 22.89,
+      "take_rate_p50": 0.2374,
+      "take_rate_iqr": 0.1975,
+      "share_negative_wedge": 0.0721,
+      "pickup_wait_p50_sec": 278.0,
+      "match_scene_p50_sec": 209.0
+    }
+  ],
+  "bridge_2019_05_to_2026_05": {
+    "HV0003": {
+      "from_ym": "2019-05",
+      "to_ym": "2026-05",
+      "delta_rider_ex_tip_usd": 13.1098,
+      "delta_driver_pay_usd": 5.0149,
+      "delta_platform_wedge_usd": 5.6567,
+      "delta_statutory_usd": 2.4382,
+      "delta_cbd_fee_usd": 0.4985,
+      "share_driver_pct": 38.25,
+      "share_platform_wedge_pct": 43.15,
+      "share_statutory_pct": 18.6,
+      "share_cbd_subshare_pct": 3.8,
+      "conservation_err_usd": 6e-11
+    },
+    "HV0005": {
+      "from_ym": "2019-05",
+      "to_ym": "2026-05",
+      "delta_rider_ex_tip_usd": 8.8111,
+      "delta_driver_pay_usd": 7.1857,
+      "delta_platform_wedge_usd": 0.1961,
+      "delta_statutory_usd": 1.4293,
+      "delta_cbd_fee_usd": 0.4522,
+      "share_driver_pct": 81.55,
+      "share_platform_wedge_pct": 2.23,
+      "share_statutory_pct": 16.22,
+      "share_cbd_subshare_pct": 5.13,
+      "conservation_err_usd": 6.6e-11
+    }
+  },
+  "matched_corridor_dispersion": {
+    "HV0003": {
+      "min_trips_per_cell": 50,
+      "n_matched_cells": 16246,
+      "series": [
+        {
+          "ym": "2019-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 15043991,
+          "weighted_mean_cell_iqr": 0.3378,
+          "unweighted_median_cell_iqr": 0.3082,
+          "weighted_mean_cell_p50": 0.0927,
+          "weighted_share_negative": 0.3736,
+          "cell_iqr_p10": 0.2142,
+          "cell_iqr_p90": 0.4515
+        },
+        {
+          "ym": "2021-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 10126159,
+          "weighted_mean_cell_iqr": 0.229,
+          "unweighted_median_cell_iqr": 0.1784,
+          "weighted_mean_cell_p50": 0.1809,
+          "weighted_share_negative": 0.1804,
+          "cell_iqr_p10": 0.133,
+          "cell_iqr_p90": 0.2819
+        },
+        {
+          "ym": "2022-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 12390615,
+          "weighted_mean_cell_iqr": 0.2072,
+          "unweighted_median_cell_iqr": 0.1685,
+          "weighted_mean_cell_p50": 0.205,
+          "weighted_share_negative": 0.1372,
+          "cell_iqr_p10": 0.1252,
+          "cell_iqr_p90": 0.2454
+        },
+        {
+          "ym": "2023-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 13318156,
+          "weighted_mean_cell_iqr": 0.1888,
+          "unweighted_median_cell_iqr": 0.1744,
+          "weighted_mean_cell_p50": 0.2355,
+          "weighted_share_negative": 0.1275,
+          "cell_iqr_p10": 0.1294,
+          "cell_iqr_p90": 0.2203
+        },
+        {
+          "ym": "2024-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 14485736,
+          "weighted_mean_cell_iqr": 0.1967,
+          "unweighted_median_cell_iqr": 0.1839,
+          "weighted_mean_cell_p50": 0.2565,
+          "weighted_share_negative": 0.1127,
+          "cell_iqr_p10": 0.1393,
+          "cell_iqr_p90": 0.2312
+        },
+        {
+          "ym": "2025-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 13864575,
+          "weighted_mean_cell_iqr": 0.2256,
+          "unweighted_median_cell_iqr": 0.2412,
+          "weighted_mean_cell_p50": 0.2593,
+          "weighted_share_negative": 0.1593,
+          "cell_iqr_p10": 0.1709,
+          "cell_iqr_p90": 0.3014
+        },
+        {
+          "ym": "2026-05",
+          "n_matched_cells": 16246,
+          "trips_covered": 14209958,
+          "weighted_mean_cell_iqr": 0.2313,
+          "unweighted_median_cell_iqr": 0.2376,
+          "weighted_mean_cell_p50": 0.2492,
+          "weighted_share_negative": 0.155,
+          "cell_iqr_p10": 0.1901,
+          "cell_iqr_p90": 0.2798
+        }
+      ]
+    },
+    "HV0005": {
+      "min_trips_per_cell": 50,
+      "n_matched_cells": 9742,
+      "series": [
+        {
+          "ym": "2019-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 4071941,
+          "weighted_mean_cell_iqr": 0.4839,
+          "unweighted_median_cell_iqr": 0.2105,
+          "weighted_mean_cell_p50": 0.2579,
+          "weighted_share_negative": 0.0729,
+          "cell_iqr_p10": 0.1195,
+          "cell_iqr_p90": 0.8335
+        },
+        {
+          "ym": "2021-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 3280594,
+          "weighted_mean_cell_iqr": 0.2025,
+          "unweighted_median_cell_iqr": 0.1908,
+          "weighted_mean_cell_p50": 0.3026,
+          "weighted_share_negative": 0.0957,
+          "cell_iqr_p10": 0.1374,
+          "cell_iqr_p90": 0.2565
+        },
+        {
+          "ym": "2022-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 4169746,
+          "weighted_mean_cell_iqr": 0.1964,
+          "unweighted_median_cell_iqr": 0.1931,
+          "weighted_mean_cell_p50": 0.2632,
+          "weighted_share_negative": 0.083,
+          "cell_iqr_p10": 0.1447,
+          "cell_iqr_p90": 0.2384
+        },
+        {
+          "ym": "2023-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 4748274,
+          "weighted_mean_cell_iqr": 0.1668,
+          "unweighted_median_cell_iqr": 0.1636,
+          "weighted_mean_cell_p50": 0.2132,
+          "weighted_share_negative": 0.1033,
+          "cell_iqr_p10": 0.1168,
+          "cell_iqr_p90": 0.2049
+        },
+        {
+          "ym": "2024-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 4393732,
+          "weighted_mean_cell_iqr": 0.164,
+          "unweighted_median_cell_iqr": 0.152,
+          "weighted_mean_cell_p50": 0.2696,
+          "weighted_share_negative": 0.0548,
+          "cell_iqr_p10": 0.122,
+          "cell_iqr_p90": 0.1911
+        },
+        {
+          "ym": "2025-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 5255732,
+          "weighted_mean_cell_iqr": 0.1794,
+          "unweighted_median_cell_iqr": 0.1647,
+          "weighted_mean_cell_p50": 0.2231,
+          "weighted_share_negative": 0.0991,
+          "cell_iqr_p10": 0.1295,
+          "cell_iqr_p90": 0.2094
+        },
+        {
+          "ym": "2026-05",
+          "n_matched_cells": 9742,
+          "trips_covered": 5813944,
+          "weighted_mean_cell_iqr": 0.176,
+          "unweighted_median_cell_iqr": 0.164,
+          "weighted_mean_cell_p50": 0.247,
+          "weighted_share_negative": 0.0718,
+          "cell_iqr_p10": 0.1306,
+          "cell_iqr_p90": 0.2038
+        }
+      ]
+    }
+  },
+  "cbd_event_study_jan2025": {
+    "pre_window": "2024-12-15..2025-01-04",
+    "post_window": "2025-01-05..2025-01-31",
+    "pre": {
+      "days": 21,
+      "avg_daily_trips": 609495.2,
+      "cbd_trip_share_pct": 0.01,
+      "rider_ex_tip_avg_usd": 29.3346,
+      "driver_pay_avg_usd": 19.1439,
+      "platform_wedge_avg_usd": 5.4292,
+      "statutory_avg_usd": 4.7616,
+      "cbd_fee_avg_usd": 0.0002,
+      "mean_pickup_wait_p50_sec": 267.1
+    },
+    "post": {
+      "days": 27,
+      "avg_daily_trips": 637297.5,
+      "cbd_trip_share_pct": 34.87,
+      "rider_ex_tip_avg_usd": 27.6243,
+      "driver_pay_avg_usd": 17.2046,
+      "platform_wedge_avg_usd": 5.3527,
+      "statutory_avg_usd": 5.067,
+      "cbd_fee_avg_usd": 0.5231,
+      "mean_pickup_wait_p50_sec": 231.1
+    },
+    "cbd_share_jump_pp": 34.86,
+    "cbd_fee_jump_usd": 0.5229,
+    "statutory_jump_usd": 0.3054,
+    "wedge_change_usd": -0.0765
+  },
+  "rain_shocks_e4": {
+    "HV0003_peak1": {
+      "dry": {
+        "trips": 14232750,
+        "base_fare_avg": 25.5968,
+        "driver_pay_avg": 19.5607,
+        "wedge_avg": 6.0361,
+        "take_pct": 23.58,
+        "wait_p50_sec": 241.2,
+        "wait_p90_sec": 514.9,
+        "scene_p50_sec": 185.3,
+        "scene_p90_sec": 462.4
+      },
+      "light_rain": {
+        "trips": 1761766,
+        "base_fare_avg": 27.6693,
+        "driver_pay_avg": 20.8723,
+        "wedge_avg": 6.797,
+        "take_pct": 24.57,
+        "wait_p50_sec": 265.6,
+        "wait_p90_sec": 556.9,
+        "scene_p50_sec": 210.0,
+        "scene_p90_sec": 505.6
+      },
+      "heavy_rain": {
+        "trips": 286840,
+        "base_fare_avg": 28.9182,
+        "driver_pay_avg": 21.4367,
+        "wedge_avg": 7.4815,
+        "take_pct": 25.87,
+        "wait_p50_sec": 279.7,
+        "wait_p90_sec": 594.8,
+        "scene_p50_sec": 226.9,
+        "scene_p90_sec": 544.9
+      },
+      "heavy_vs_dry": {
+        "delta_base_fare_usd": 3.3214,
+        "delta_driver_pay_usd": 1.876,
+        "delta_wedge_usd": 1.4454,
+        "driver_pass_through_ratio": 0.5648,
+        "platform_capture_ratio": 0.4352,
+        "delta_wait_p50_sec": 38.5,
+        "delta_wait_p90_sec": 79.9
+      }
+    },
+    "HV0003_peak0": {
+      "dry": {
+        "trips": 36559787,
+        "base_fare_avg": 25.3863,
+        "driver_pay_avg": 19.7051,
+        "wedge_avg": 5.6812,
+        "take_pct": 22.38,
+        "wait_p50_sec": 242.7,
+        "wait_p90_sec": 533.9,
+        "scene_p50_sec": 186.2,
+        "scene_p90_sec": 479.5
+      },
+      "light_rain": {
+        "trips": 4639196,
+        "base_fare_avg": 25.5336,
+        "driver_pay_avg": 19.7668,
+        "wedge_avg": 5.7668,
+        "take_pct": 22.59,
+        "wait_p50_sec": 252.6,
+        "wait_p90_sec": 558.7,
+        "scene_p50_sec": 196.0,
+        "scene_p90_sec": 501.8
+      },
+      "heavy_rain": {
+        "trips": 963635,
+        "base_fare_avg": 26.5552,
+        "driver_pay_avg": 20.5477,
+        "wedge_avg": 6.0075,
+        "take_pct": 22.62,
+        "wait_p50_sec": 269.6,
+        "wait_p90_sec": 605.4,
+        "scene_p50_sec": 212.9,
+        "scene_p90_sec": 547.9
+      },
+      "heavy_vs_dry": {
+        "delta_base_fare_usd": 1.1689,
+        "delta_driver_pay_usd": 0.8426,
+        "delta_wedge_usd": 0.3263,
+        "driver_pass_through_ratio": 0.7208,
+        "platform_capture_ratio": 0.2792,
+        "delta_wait_p50_sec": 26.9,
+        "delta_wait_p90_sec": 71.5
+      }
+    },
+    "HV0005_peak1": {
+      "dry": {
+        "trips": 5292088,
+        "base_fare_avg": 23.6843,
+        "driver_pay_avg": 18.5687,
+        "wedge_avg": 5.1157,
+        "take_pct": 21.6,
+        "wait_p50_sec": 262.2,
+        "wait_p90_sec": 514.9,
+        "scene_p50_sec": 242.6,
+        "scene_p90_sec": 518.8
+      },
+      "light_rain": {
+        "trips": 649921,
+        "base_fare_avg": 24.4899,
+        "driver_pay_avg": 18.6752,
+        "wedge_avg": 5.8147,
+        "take_pct": 23.74,
+        "wait_p50_sec": 288.6,
+        "wait_p90_sec": 590.9,
+        "scene_p50_sec": 259.6,
+        "scene_p90_sec": 566.0
+      },
+      "heavy_rain": {
+        "trips": 102507,
+        "base_fare_avg": 24.7165,
+        "driver_pay_avg": 19.0975,
+        "wedge_avg": 5.6189,
+        "take_pct": 22.73,
+        "wait_p50_sec": 299.0,
+        "wait_p90_sec": 598.8,
+        "scene_p50_sec": 254.5,
+        "scene_p90_sec": 556.0
+      },
+      "heavy_vs_dry": {
+        "delta_base_fare_usd": 1.0322,
+        "delta_driver_pay_usd": 0.5288,
+        "delta_wedge_usd": 0.5032,
+        "driver_pass_through_ratio": 0.5123,
+        "platform_capture_ratio": 0.4875,
+        "delta_wait_p50_sec": 36.8,
+        "delta_wait_p90_sec": 83.9
+      }
+    },
+    "HV0005_peak0": {
+      "dry": {
+        "trips": 14407658,
+        "base_fare_avg": 23.7232,
+        "driver_pay_avg": 18.7832,
+        "wedge_avg": 4.94,
+        "take_pct": 20.82,
+        "wait_p50_sec": 255.4,
+        "wait_p90_sec": 493.2,
+        "scene_p50_sec": 232.7,
+        "scene_p90_sec": 488.7
+      },
+      "light_rain": {
+        "trips": 1827798,
+        "base_fare_avg": 23.7838,
+        "driver_pay_avg": 18.6999,
+        "wedge_avg": 5.0839,
+        "take_pct": 21.38,
+        "wait_p50_sec": 266.0,
+        "wait_p90_sec": 513.5,
+        "scene_p50_sec": 229.6,
+        "scene_p90_sec": 482.5
+      },
+      "heavy_rain": {
+        "trips": 395585,
+        "base_fare_avg": 24.104,
+        "driver_pay_avg": 18.7304,
+        "wedge_avg": 5.3736,
+        "take_pct": 22.29,
+        "wait_p50_sec": 281.6,
+        "wait_p90_sec": 564.0,
+        "scene_p50_sec": 231.5,
+        "scene_p90_sec": 508.7
+      },
+      "heavy_vs_dry": {
+        "delta_base_fare_usd": 0.3808,
+        "delta_driver_pay_usd": -0.0528,
+        "delta_wedge_usd": 0.4336,
+        "driver_pass_through_ratio": -0.1387,
+        "platform_capture_ratio": 1.1387,
+        "delta_wait_p50_sec": 26.2,
+        "delta_wait_p90_sec": 70.8
+      }
+    }
+  },
+  "borough_flow_e4_uber_peak": [
+    {
+      "borough": "Bronx",
+      "out_trips": 2308344.0,
+      "in_trips": 2291443.0,
+      "in_out_ratio": 0.993
+    },
+    {
+      "borough": "Brooklyn",
+      "out_trips": 4343233.0,
+      "in_trips": 4294332.0,
+      "in_out_ratio": 0.989
+    },
+    {
+      "borough": "EWR",
+      "out_trips": 1.0,
+      "in_trips": 109286.0,
+      "in_out_ratio": 109286.0
+    },
+    {
+      "borough": "Manhattan",
+      "out_trips": 5877930.0,
+      "in_trips": 5770337.0,
+      "in_out_ratio": 0.982
+    },
+    {
+      "borough": "Queens",
+      "out_trips": 3451290.0,
+      "in_trips": 3526249.0,
+      "in_out_ratio": 1.022
+    },
+    {
+      "borough": "Staten Island",
+      "out_trips": 300558.0,
+      "in_trips": 289709.0,
+      "in_out_ratio": 0.964
+    }
+  ],
+  "top_dropoff_surplus_zones": [
+    {
+      "location_id": 1,
+      "borough": "EWR",
+      "zone": "Newark Airport",
+      "out_trips": 1.0,
+      "in_trips": 109286.0,
+      "in_out_ratio": 109286.0,
+      "out_pay_per_intrip_hr": 863.835
+    },
+    {
+      "location_id": 93,
+      "borough": "Queens",
+      "zone": "Flushing Meadows-Corona Park",
+      "out_trips": 6998.0,
+      "in_trips": 16328.0,
+      "in_out_ratio": 2.333,
+      "out_pay_per_intrip_hr": 62.067
+    },
+    {
+      "location_id": 194,
+      "borough": "Manhattan",
+      "zone": "Randalls Island",
+      "out_trips": 3368.0,
+      "in_trips": 6898.0,
+      "in_out_ratio": 2.048,
+      "out_pay_per_intrip_hr": 105.477
+    },
+    {
+      "location_id": 132,
+      "borough": "Queens",
+      "zone": "JFK Airport",
+      "out_trips": 196463.0,
+      "in_trips": 298319.0,
+      "in_out_ratio": 1.518,
+      "out_pay_per_intrip_hr": 65.882
+    },
+    {
+      "location_id": 114,
+      "borough": "Manhattan",
+      "zone": "Greenwich Village South",
+      "out_trips": 63340.0,
+      "in_trips": 86597.0,
+      "in_out_ratio": 1.367,
+      "out_pay_per_intrip_hr": 60.572
+    },
+    {
+      "location_id": 150,
+      "borough": "Brooklyn",
+      "zone": "Manhattan Beach",
+      "out_trips": 20308.0,
+      "in_trips": 27571.0,
+      "in_out_ratio": 1.358,
+      "out_pay_per_intrip_hr": 59.39
+    },
+    {
+      "location_id": 34,
+      "borough": "Brooklyn",
+      "zone": "Brooklyn Navy Yard",
+      "out_trips": 13831.0,
+      "in_trips": 18659.0,
+      "in_out_ratio": 1.349,
+      "out_pay_per_intrip_hr": 56.666
+    },
+    {
+      "location_id": 43,
+      "borough": "Manhattan",
+      "zone": "Central Park",
+      "out_trips": 24720.0,
+      "in_trips": 33010.0,
+      "in_out_ratio": 1.335,
+      "out_pay_per_intrip_hr": 62.701
+    },
+    {
+      "location_id": 88,
+      "borough": "Manhattan",
+      "zone": "Financial District South",
+      "out_trips": 36404.0,
+      "in_trips": 47880.0,
+      "in_out_ratio": 1.315,
+      "out_pay_per_intrip_hr": 65.463
+    },
+    {
+      "location_id": 190,
+      "borough": "Brooklyn",
+      "zone": "Prospect Park",
+      "out_trips": 7427.0,
+      "in_trips": 9692.0,
+      "in_out_ratio": 1.305,
+      "out_pay_per_intrip_hr": 54.739
+    }
+  ],
+  "top_pickup_deficit_zones": [
+    {
+      "location_id": 224,
+      "borough": "Manhattan",
+      "zone": "Stuy Town/Peter Cooper Village",
+      "out_trips": 32444.0,
+      "in_trips": 18356.0,
+      "in_out_ratio": 0.566,
+      "out_pay_per_intrip_hr": 62.191
+    },
+    {
+      "location_id": 143,
+      "borough": "Manhattan",
+      "zone": "Lincoln Square West",
+      "out_trips": 93649.0,
+      "in_trips": 63752.0,
+      "in_out_ratio": 0.681,
+      "out_pay_per_intrip_hr": 62.85
+    },
+    {
+      "location_id": 229,
+      "borough": "Manhattan",
+      "zone": "Sutton Place/Turtle Bay North",
+      "out_trips": 95054.0,
+      "in_trips": 67767.0,
+      "in_out_ratio": 0.713,
+      "out_pay_per_intrip_hr": 57.887
+    },
+    {
+      "location_id": 262,
+      "borough": "Manhattan",
+      "zone": "Yorkville East",
+      "out_trips": 64798.0,
+      "in_trips": 46879.0,
+      "in_out_ratio": 0.723,
+      "out_pay_per_intrip_hr": 63.296
+    },
+    {
+      "location_id": 141,
+      "borough": "Manhattan",
+      "zone": "Lenox Hill West",
+      "out_trips": 114587.0,
+      "in_trips": 84928.0,
+      "in_out_ratio": 0.741,
+      "out_pay_per_intrip_hr": 59.586
+    },
+    {
+      "location_id": 151,
+      "borough": "Manhattan",
+      "zone": "Manhattan Valley",
+      "out_trips": 49003.0,
+      "in_trips": 36376.0,
+      "in_out_ratio": 0.742,
+      "out_pay_per_intrip_hr": 60.151
+    },
+    {
+      "location_id": 233,
+      "borough": "Manhattan",
+      "zone": "UN/Turtle Bay South",
+      "out_trips": 97498.0,
+      "in_trips": 72910.0,
+      "in_out_ratio": 0.748,
+      "out_pay_per_intrip_hr": 61.217
+    },
+    {
+      "location_id": 50,
+      "borough": "Manhattan",
+      "zone": "Clinton West",
+      "out_trips": 83088.0,
+      "in_trips": 62901.0,
+      "in_out_ratio": 0.757,
+      "out_pay_per_intrip_hr": 60.859
+    },
+    {
+      "location_id": 56,
+      "borough": "Queens",
+      "zone": "Corona",
+      "out_trips": 54710.0,
+      "in_trips": 41551.0,
+      "in_out_ratio": 0.759,
+      "out_pay_per_intrip_hr": 55.341
+    },
+    {
+      "location_id": 90,
+      "borough": "Manhattan",
+      "zone": "Flatiron",
+      "out_trips": 104913.0,
+      "in_trips": 79816.0,
+      "in_out_ratio": 0.761,
+      "out_pay_per_intrip_hr": 61.877
+    }
+  ],
+  "sec_10k_summary": [
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2019,
+      "revenue_usd": 3465473000.0,
+      "gross_margin_pct": 37.196,
+      "sm_intensity_pct": 23.492,
+      "operating_margin_pct": -77.983,
+      "net_margin_pct": -75.09
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2020,
+      "revenue_usd": 2208656000.0,
+      "gross_margin_pct": 34.462,
+      "sm_intensity_pct": 18.85,
+      "operating_margin_pct": -81.877,
+      "net_margin_pct": -79.363
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2021,
+      "revenue_usd": 2957979000.0,
+      "gross_margin_pct": 42.45,
+      "sm_intensity_pct": 13.908,
+      "operating_margin_pct": -38.378,
+      "net_margin_pct": -35.908
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2022,
+      "revenue_usd": 3811993000.0,
+      "gross_margin_pct": 36.103,
+      "sm_intensity_pct": 13.943,
+      "operating_margin_pct": -38.272,
+      "net_margin_pct": -41.566
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2023,
+      "revenue_usd": 4116216000.0,
+      "gross_margin_pct": 38.197,
+      "sm_intensity_pct": 11.686,
+      "operating_margin_pct": -11.554,
+      "net_margin_pct": -8.268
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2024,
+      "revenue_usd": 5365534000.0,
+      "gross_margin_pct": 37.793,
+      "sm_intensity_pct": 14.704,
+      "operating_margin_pct": -2.216,
+      "net_margin_pct": 0.425
+    },
+    {
+      "ticker": "LYFT",
+      "fiscal_year": 2025,
+      "revenue_usd": 5895475000.0,
+      "gross_margin_pct": 37.28,
+      "sm_intensity_pct": 14.844,
+      "operating_margin_pct": -3.195,
+      "net_margin_pct": 48.241
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2019,
+      "revenue_usd": 13000000000.0,
+      "gross_margin_pct": 53.377,
+      "sm_intensity_pct": 35.585,
+      "operating_margin_pct": -66.123,
+      "net_margin_pct": -65.431
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2020,
+      "revenue_usd": 11139000000.0,
+      "gross_margin_pct": 53.73,
+      "sm_intensity_pct": 32.166,
+      "operating_margin_pct": -43.657,
+      "net_margin_pct": -60.759
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2021,
+      "revenue_usd": 17455000000.0,
+      "gross_margin_pct": 46.428,
+      "sm_intensity_pct": 27.436,
+      "operating_margin_pct": -21.965,
+      "net_margin_pct": -2.842
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2022,
+      "revenue_usd": 31877000000.0,
+      "gross_margin_pct": 38.329,
+      "sm_intensity_pct": 14.92,
+      "operating_margin_pct": -5.747,
+      "net_margin_pct": -28.676
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2023,
+      "revenue_usd": 37281000000.0,
+      "gross_margin_pct": 39.763,
+      "sm_intensity_pct": 11.684,
+      "operating_margin_pct": 2.977,
+      "net_margin_pct": 5.062
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2024,
+      "revenue_usd": 43978000000.0,
+      "gross_margin_pct": 39.399,
+      "sm_intensity_pct": 9.862,
+      "operating_margin_pct": 6.365,
+      "net_margin_pct": 22.411
+    },
+    {
+      "ticker": "UBER",
+      "fiscal_year": 2025,
+      "revenue_usd": 52017000000.0,
+      "gross_margin_pct": 39.754,
+      "sm_intensity_pct": 9.416,
+      "operating_margin_pct": 10.698,
+      "net_margin_pct": 19.326
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FareWedgePlay — Ride-Hail Wedges &amp; Spatial Dispatch Observatory (Tier 0)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <h1 class="brand-title">FareWedgePlay</h1>
+        <p class="brand-sub">NYC Ride-Hail Upfront-Pricing Wedges, Congestion-Fee Incidence &amp; 263-Zone Spatial Dispatch Self-Play</p>
+      </div>
+      <div class="badges">
+        <span class="badge badge-tier">Tier 0 Research</span>
+        <span class="badge badge-data">292.5M TLC Trips</span>
+        <span class="badge badge-prereg">prereg-v1 Frozen</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-bar">
+    <p><strong>Disclaimer — YMMV (Your Mileage May Vary):</strong> Trip-wedge distributions and spatial dispatch equilibria model aggregate statistical patterns from official public NYC TLC trip records and SEC filings, not individual driver earnings, rider quotes, or legal/financial advice. Real-world ride-hail fares and payouts vary widely by exact minute, traffic, multi-app incentives, tips, vehicle costs, and street conditions — YMMV. Independent computational economics and market-design research; zero private user data.</p>
+  </div>
+
+  <nav class="tab-nav" aria-label="Observatory sections">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-tab="tab-guide" type="button">Start Here: Plain-English Guide</button>
+      <button class="tab-btn" data-tab="tab-empirical" type="button">Empirical Audit (2019–2026)</button>
+      <button class="tab-btn" data-tab="tab-map" type="button">263-Zone NYC Map</button>
+      <button class="tab-btn" data-tab="tab-equilibria" type="button">Self-Play Equilibria &amp; Verdicts</button>
+      <button class="tab-btn" data-tab="tab-exploratory" type="button">Exploratory Pareto Redesign</button>
+      <button class="tab-btn" data-tab="tab-paper" type="button">Working Paper PDF</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DEFAULT PLAIN-ENGLISH GUIDE -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="chapter-header">
+        <p class="kicker">Start Here · 2-Minute Plain-English Overview</p>
+        <h2>Where Did Your Ride-Hail Fare Actually Go — and How Could Dispatch Work Better?</h2>
+        <p class="thesis">We audited <strong>292.5 million real New York City Uber &amp; Lyft trips</strong> from 2019 to 2026, paired them with hourly weather and audited SEC 10-K filings, and built a 263-zone computer model of how riders, drivers, and dispatch rules interact.</p>
+      </div>
+
+      <div class="grid-4" id="guide-kpis">
+        <div class="card card-accent-terra">
+          <p class="kpi-label">Uber 2019→2026 Fare Jump</p>
+          <p class="kpi-val">+$13.11</p>
+          <p class="kpi-note">43.1% platform wedge · 38.2% driver pay · 18.6% taxes/tolls (3.8% CBD fee)</p>
+        </div>
+        <div class="card card-accent-teal">
+          <p class="kpi-label">Heavy Rain Extra Dollar</p>
+          <p class="kpi-val">56.5% / 43.5%</p>
+          <p class="kpi-note">Of +$3.32 rain fare surge: $1.88 to driver, $1.45 to platform wedge</p>
+        </div>
+        <div class="card card-accent-indigo">
+          <p class="kpi-label">Jan 5, 2025 CBD Fee Jump</p>
+          <p class="kpi-val">+34.9 pp</p>
+          <p class="kpi-note">Trips paying the new Manhattan congestion charge jumped overnight (avg $0.52/trip citywide)</p>
+        </div>
+        <div class="card card-accent-sage">
+          <p class="kpi-label">60-Second Batch Dispatch</p>
+          <p class="kpi-val">−50.3% Deadhead</p>
+          <p class="kpi-note">Holding matches for 60s cut median pickup wait from 4.16 to 2.10 min (64/64 Sobol checks)</p>
+        </div>
+      </div>
+
+      <div class="callout-honest">
+        <strong>Honest Science Check — All Three Locked Predictions Were Falsified (<code>prereg-v1</code>):</strong>
+        Before running our computer game, we wrote down three bold predictions and locked them with a cryptographic fingerprint.
+        <strong>All three missed at least one strict bar</strong> — and we report every miss openly:
+        (1) <em>H1 FALSIFIED:</em> at peak hours, trips pay above our baseline driver floor, so sharper driver selection actually sped up pickups (−10.3% wait) rather than slowing them down.
+        (2) <em>H2 FALSIFIED:</em> capping take-rate variance crushed unfair spread (−86.0% IQR!), but a dropoff bonus alone only trimmed outer-borough wait by −1.3%.
+        (3) <em>H3 FALSIFIED:</em> 60-second batching crushed wait times (−49.5%) and flat-fee dispatch lifted driver hourly pay +30.6%, <strong>but</strong> our preset 5% base-fare cut only lowered riders' <em>total</em> bill by 6.2% (below the 8% bar) because government taxes and tolls stay fixed.
+      </div>
+
+      <div class="card">
+        <h3>How the Study Works in 4 Steps</h3>
+        <div class="grid-4">
+          <div>
+            <p class="kpi-label">Step 1 · Separate Every Dollar</p>
+            <p>Never mix government taxes and tolls with the app's cut. Every trip splits cleanly into <strong>taxes/tolls</strong>, <strong>driver pay</strong>, and <strong>platform wedge</strong> (tips kept separate).</p>
+          </div>
+          <div>
+            <p class="kpi-label">Step 2 · Check Real Shifts</p>
+            <p>Compare the exact same pickup-to-dropoff neighborhoods in May across 2019–2026, plus rainstorms and the exact day Manhattan's congestion fee started.</p>
+          </div>
+          <div>
+            <p class="kpi-label">Step 3 · Lock Predictions First</p>
+            <p>Freeze mathematical hypotheses (<code>PREREG_V1.md</code>) before running the 263-zone simulator so we cannot cherry-pick thresholds afterward.</p>
+          </div>
+          <div>
+            <p class="kpi-label">Step 4 · Stress-Test Rules</p>
+            <p>Solve 6 dispatch rules with <strong>3 independent math solvers</strong> from different starting points and 64 sensitivity checks — conserving every hour, trip, and dollar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Plain-English Jargon Translator</h3>
+        <div class="jargon-grid">
+          <div class="jargon-item"><strong>Platform Net Wedge</strong>What the rider pays (before taxes, tolls, and tips) minus what the driver gets. Negative means the app subsidized the trip.</div>
+          <div class="jargon-item"><strong>Statutory Pass-Through</strong>Government taxes, Black Car Fund, airport fees, tolls, congestion surcharges, and the Jan-2025 Manhattan CBD fee. Not app profit.</div>
+          <div class="jargon-item"><strong>Take-Rate IQR</strong>How wildly the app's percentage cut jumps around between two similar trips on the same route at the same hour.</div>
+          <div class="jargon-item"><strong>Deadhead Hours</strong>Time a driver spends driving empty to pick someone up (or returning from an outer neighborhood with few rides).</div>
+          <div class="jargon-item"><strong>60-Second Batching</strong>Instead of instantly grabbing the nearest car, wait up to 60 seconds to pair riders and drivers together — cutting crisscrossing empty drives in half.</div>
+          <div class="jargon-item"><strong>YMMV (Your Mileage May Vary)</strong>Averages hide huge real-world swings by minute, street, rain, and route. Individual fares and pay vary widely.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EMPIRICAL AUDIT -->
+    <section id="tab-empirical" class="tab-panel">
+      <div class="chapter-header">
+        <p class="kicker">Gate G2 · 292,539,009 Real NYC TLC Trips</p>
+        <h2>Three-Way Fare Decomposition, Upfront Dispersion, CBD Jump &amp; Rain Shocks</h2>
+        <p class="thesis">Comparing Uber (<code>HV0003</code>) and Lyft (<code>HV0005</code>) across identical neighborhoods and seasons separates algorithmic wedge growth from statutory government pass-throughs.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>2019-05 → 2026-05 Fare Bridge (USD, ex-tip)</h3>
+          <div id="chart-bridge" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Matched Within-Corridor Take-Rate IQR</h3>
+          <div id="chart-iqr" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Jan 5, 2025 Manhattan CBD Congestion Fee Launch</h3>
+          <div id="chart-cbd" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Rain-Shock Marginal Split (E4 Uber Peak vs. Dry)</h3>
+          <div id="chart-rain" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>SEC EDGAR 10-K Annual Context (2019–2025, Audited Filings)</h3>
+        <div id="sec-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 263-ZONE NYC MAP -->
+    <section id="tab-map" class="tab-panel">
+      <div class="chapter-header">
+        <p class="kicker">Interactive Spatial Explorer · Exact Inverse EPSG:2263 Geometry</p>
+        <h2>263 NYC Taxi Zones — Deadhead Flow, CBD Fee &amp; Batch-Dispatch Impact</h2>
+        <p class="thesis">Hover or click any zone to inspect real E4 weekday peak trip flows, Jan-2025 CBD congestion-fee share, and modeled pickup-wait savings from moving <code>M2</code> → <code>M6</code>.</p>
+      </div>
+
+      <div class="controls">
+        <label>Map Metric:
+          <select id="map-metric">
+            <option value="in_out_ratio">Return-Deadhead Ratio (Dropoffs / Pickups)</option>
+            <option value="cbd_fee_share_pct">2025-01 CBD Fee Share (%)</option>
+            <option value="wait_save_pct">M2 → M6 Pickup Wait Savings (%)</option>
+            <option value="driver_hr_m2">M2 Outbound Driver $/Active-Hr</option>
+          </select>
+        </label>
+        <span class="mono" id="map-legend-text">Loading 263 zones…</span>
+      </div>
+
+      <div class="map-layout">
+        <svg id="nyc-map" class="map-svg" viewBox="0 0 700 520" role="img" aria-label="263 NYC Taxi Zones choropleth map"></svg>
+        <div class="card" id="zone-inspector">
+          <h3>Zone Inspector</h3>
+          <p class="thesis">Click or hover a zone on the map to inspect real trip volumes and modeled equilibrium metrics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SELF-PLAY EQUILIBRIA -->
+    <section id="tab-equilibria" class="tab-panel">
+      <div class="chapter-header">
+        <p class="kicker">Gate G3 · Preregistered Results (tag: prereg-v1)</p>
+        <h2>Three-Solver Spatial Equilibria &amp; Honest <code>H1–H3</code> Verdicts</h2>
+        <p class="thesis">Every mechanism converged independently across Damped IBR, Smoothed Fictitious Play / QRE, and Exponentiated-Gradient / Replicator Dynamics (<code>tol = 1e-7</code>, cross-solver spread <code>&lt;= 0.98%</code>; <code>0.00%</code> on <code>M5</code> &amp; <code>M6</code>).</p>
+      </div>
+
+      <div class="grid-3" id="verdict-cards"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pickup Latency: Median &amp; Outer-Borough P90 (min)</h3>
+          <div id="chart-eq-wait" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Driver $/Active-Hr Dispersion (P10–P90 Whiskers)</h3>
+          <div id="chart-eq-drv" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Central Equilibrium Table &amp; 3-Solver Agreement</h3>
+        <div id="eq-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EXPLORATORY PARETO -->
+    <section id="tab-exploratory" class="tab-panel">
+      <div class="chapter-header">
+        <p class="kicker kicker-exp">EXPLORATORY (Post-PREREG_V1) · Does Not Replace Gate G3 Verdicts</p>
+        <h2>Zero-Commission Surplus Split Frontier &amp; Reservation-Wage Diagnostic</h2>
+        <p class="thesis">Drag the base-fare markup slider below to see how an open flat-fee utility (<code>M6</code>, 60s batching) splits the removed commission between riders and drivers — while fixed government taxes &amp; tolls stay unchanged.</p>
+      </div>
+
+      <div class="controls">
+        <label>M6 Base-Fare Markup:
+          <input id="markup-slider" type="range" min="0" max="7" step="1" value="4">
+          <span id="markup-readout" class="mono">0.88</span>
+        </label>
+        <label>Continuation Weight:
+          <select id="cw-select">
+            <option value="0.45">0.45 (balanced)</option>
+            <option value="0.85">0.85 (strong outer-borough bonus)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-4" id="exp-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pareto Frontier: Rider Fare Cut vs. Driver $/Hr Lift</h3>
+          <div id="chart-pareto" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>H1 Diagnostic: Reservation-Wage Flip Point</h3>
+          <div id="chart-h1diag" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PAPER PDF -->
+    <section id="tab-paper" class="tab-panel">
+      <div class="chapter-header">
+        <p class="kicker">Reproducible Working Paper &amp; Preregistration Fingerprint</p>
+        <h2>FareWedgePlay Technical Working Paper (PDF)</h2>
+        <p class="thesis">Compiled via Tectonic LaTeX with Mineral Editorial vector figures, reporting all three honest <code>FALSIFIED</code> Gate G3 verdicts verbatim alongside the <code>EXPLORATORY</code> Pareto redesign.</p>
+      </div>
+      <div class="card">
+        <p><a class="btn-link" href="paper/fare_wedge_play.pdf" target="_blank" rel="noopener">Open Full PDF in New Tab</a> &nbsp; <span class="mono" id="paper-sha">PREREG_V1 SHA-256: loading…</span></p>
+      </div>
+      <iframe class="pdf-frame" src="paper/fare_wedge_play.pdf" title="FareWedgePlay Working Paper PDF"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Disclaimer — YMMV (Your Mileage May Vary): Trip-wedge distributions and spatial dispatch equilibria model aggregate statistical patterns from official public NYC TLC trip records and SEC filings, not individual driver earnings, rider quotes, or legal/financial advice. Real-world ride-hail fares and payouts vary widely by exact minute, traffic, multi-app incentives, tips, vehicle costs, and street conditions — YMMV. Independent computational economics and market-design research; zero private user data.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

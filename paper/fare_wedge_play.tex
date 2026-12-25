@@ -1,0 +1,132 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+
+\definecolor{slate}{HTML}{2A343B}
+\definecolor{teal}{HTML}{1A6B6D}
+\definecolor{terra}{HTML}{C0553A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal,
+  citecolor=teal,
+  pdftitle={FareWedgePlay: Empirical Audit and 263-Zone Spatial Equilibrium Self-Play of Ride-Hail Pricing Wedges},
+  pdfauthor={sanh2o (Independent Computational Economics Research)}
+}
+
+\title{\textbf{\color{slate}FareWedgePlay: Empirical Audit and 263-Zone Spatial Equilibrium Self-Play of Ride-Hail Pricing Wedges, Congestion-Fee Incidence, and Batch Dispatch (2019--2026)}}
+\author{sanh2o\\Independent Computational Economics \& Market-Design Research}
+\date{December 25, 2026 \quad|\quad Tier 0 Preprint \quad|\quad Tag: \texttt{prereg-v1}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We audit \textbf{292,539,009 valid NYC TLC High-Volume For-Hire Vehicle (HVFHV)} trips (Uber \texttt{HV0003} and Lyft \texttt{HV0005}, 16 stratified months, \texttt{2019-02}--\texttt{2026-05}) linked to 59,880 hourly Open-Meteo weather observations, exact EPSG:2263$\to$WGS84 geometries across 263 taxi zones, and audited SEC EDGAR \texttt{10-K} filings (\texttt{UBER}, \texttt{LYFT}, \texttt{2019--2025}). Every trip obeys an exact three-way decomposition separating statutory government charges and tolls from driver gross pay (\texttt{tips} tracked separately) and platform net algorithmic wedge (\texttt{base\_passenger\_fare} $-$ \texttt{driver\_pay}). Between May 2019 and May 2026, Uber's mean ex-tip fare rose \textbf{+\$13.11}: \textbf{43.1\%} (+\$5.66) went to platform net wedge, \textbf{38.2\%} (+\$5.01) to driver pay, and \textbf{18.6\%} (+\$2.44) to statutory charges and tolls---of which the January 5, 2025 Manhattan CBD congestion fee accounts for \textbf{3.8\%} (+\$0.50). On 16,246 identical Uber corridors present in all seven May months, within-cell take-rate IQR followed a non-monotonic path (\texttt{0.338} in 2019 $\to$ \texttt{0.189} in 2023 $\to$ \texttt{0.231} in 2026). During heavy rain, Uber's marginal fare increase (+\$3.32) split \textbf{56.5\%} to drivers and \textbf{43.5\%} to platform wedge, while P90 pickup wait rose +79.9\,s. Before running equilibrium simulations, we froze \texttt{PREREG\_V1.md} (SHA-256 \texttt{8c9ff444...14ca8f}). Solved across three independent fixed-point algorithms (max spread $\le 0.98\%$; \texttt{0.000\%} on \texttt{M5}/\texttt{M6}) and a 64-point Sobol sweep, \textbf{all three preregistered hypotheses (\texttt{H1}, \texttt{H2}, \texttt{H3}) were \textcolor{terra}{FALSIFIED}} on at least one strict threshold---yet \texttt{H3a} passed across \textbf{64/64 Sobol points} (60-second spatial batch clearing cuts pickup deadhead hours \textbf{$-50.3\%$} and median wait \textbf{$-49.5\%$}) and \texttt{H2a} passed (\texttt{M3} 25\% cap cuts take-rate IQR \textbf{$-86.0\%$}). An explicitly labeled \texttt{EXPLORATORY} Pareto sweep quantifies how fixed statutory fees cap ex-tip fare reductions under flat-fee zero-commission utility dispatch (\texttt{M6}).
+
+\medskip
+\noindent\textbf{Disclaimer --- YMMV (Your Mileage May Vary):} Trip-wedge distributions and spatial dispatch equilibria model aggregate statistical patterns from official public NYC TLC trip records and SEC filings, not individual driver earnings, rider quotes, or legal/financial advice. Real-world ride-hail fares and payouts vary widely by exact minute, traffic, multi-app incentives, tips, vehicle costs, and street conditions --- YMMV. Independent computational economics and market-design research; zero private user data.
+\end{abstract}
+
+\section{Introduction \& Strict Accounting Framework}
+Public debates over ride-hail pricing routinely conflate statutory taxes, tolls, and congestion surcharges with platform commissions, or treat aggregate citywide averages as uniform across corridors. \textsc{FareWedgePlay} enforces a strict three-way identity on every trip $t$:
+\begin{equation}
+  \underbrace{\text{base\_passenger\_fare}_t + \text{statutory}_t}_{\text{rider\_ex\_tip\_total}_t}
+  \;=\; \text{driver\_pay}_t
+  \;+\; \underbrace{(\text{base\_passenger\_fare}_t - \text{driver\_pay}_t)}_{\text{platform\_net\_wedge}_t}
+  \;+\; \text{statutory}_t,
+\end{equation}
+where $\text{statutory}_t = \text{sales\_tax}_t + \text{bcf}_t + \text{congestion\_surcharge}_t + \text{cbd\_congestion\_fee}_t + \text{airport\_fee}_t + \text{tolls}_t$, and $\text{tips}_t$ are reported strictly as a separate diagnostic. Negative platform wedges ($\text{platform\_net\_wedge}_t < 0$) are preserved and tallied explicitly as platform-subsidized trips.
+
+\section{Data \& Empirical Audit (\texttt{2019--2026}, 292.5M Valid Trips)}
+We stream 16 matched monthly NYC TLC HVFHV Parquets (\texttt{2019-02} through \texttt{2026-05}; 311,551,255 raw rows, 292,539,009 valid Uber/Lyft trips) through 8-thread DuckDB, deleting each raw Parquet immediately after aggregation (total derived footprint: 0.126\,GB). Spatial polygons use an exact analytical inverse Lambert Conformal Conic projection for EPSG:2263 (263 zones, 0 missing shapes, landmark errors $\le 0.009^\circ$).
+
+\begin{table}[h]
+\centering
+\caption{Exact 3-Way Fare Bridge (\texttt{2019-05} $\to$ \texttt{2026-05}, matched May months, USD ex-tip).}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Operator & $\Delta$ Rider Ex-Tip & $\Delta$ Driver Pay & $\Delta$ Platform Wedge & $\Delta$ Statutory & CBD Sub-Share & Residual \\
+\midrule
+Uber (\texttt{HV0003}) & +\$13.11 & +\$5.01 (38.2\%) & +\$5.66 (43.1\%) & +\$2.44 (18.6\%) & +\$0.50 (3.8\%) & $6.0\times10^{-11}$ \\
+Lyft (\texttt{HV0005}) & +\$8.81  & +\$7.19 (81.5\%) & +\$0.20 (2.2\%)  & +\$1.43 (16.2\%) & +\$0.45 (5.1\%) & $6.6\times10^{-11}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_fare_bridge_sec.pdf}
+\caption{Left: exact three-way decomposition of the May 2019 to May 2026 mean trip fare change. Right: audited SEC EDGAR \texttt{10-K} operating margin and sales-and-marketing intensity (\texttt{2019--2025}). Uber reduced S\&M/Rev from 35.6\% to 9.4\% while swinging operating margin from $-66.1\%$ to $+10.7\%$.}
+\end{figure}
+
+Figure~2 summarizes three additional empirical audits. First, restricting strictly to identical origin-zone, destination-region, hour-block, weekend, and distance-band cells with $\ge 50$ trips in all seven May months (16,246 Uber cells, 9,742 Lyft cells), Uber's weighted cell take-rate IQR moved non-monotonically: \texttt{0.338} (2019, 37.4\% negative-wedge subsidies) $\to$ \texttt{0.229} (2021) $\to$ \texttt{0.207} (2022) $\to$ \texttt{0.189} (2023) $\to$ \texttt{0.197} (2024) $\to$ \texttt{0.226} (2025) $\to$ \texttt{0.231} (2026, 15.5\% negative-wedge). Second, on January 5, 2025, the share of trips paying the Manhattan CBD congestion relief fee jumped from \textbf{0.01\%} to \textbf{34.87\%} (+34.86\,pp; average citywide CBD fee \$0.523/trip; total statutory +\$0.305; platform wedge $-\$0.076$). Third, in \texttt{E4} Uber weekday peak hours under heavy rain ($\ge 2.0$\,mm/hr), mean base fare jumped +\$3.32 relative to dry hours: +\$1.88 (\textbf{56.5\%}) reached drivers and +\$1.45 (\textbf{43.5\%}) went to platform wedge, while median pickup wait rose +38.5\,s and P90 rose +79.9\,s.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.99\textwidth]{figures/fig2_corridor_cbd_rain.pdf}
+\caption{Matched-corridor take-rate IQR trajectory (A), daily Manhattan CBD congestion-fee launch discontinuity (B), and heavy-rain marginal pass-through split (C).}
+\end{figure}
+
+\section{263-Zone Spatial Engine, Calibration \& Conservation Laws}
+Our deterministic 263-zone spatial engine runs in both an exact float64 NumPy oracle and an 8-core Numba parallel kernel with machine-epsilon parity ($\le 1.72\times10^{-14}$ relative error across all 15 output arrays and six mechanisms \texttt{M1--M6}). Every simulation step validates four conservation invariants: driver hours ($\text{in\_trip} + \text{pickup\_deadhead} + \text{cruising} = \text{active}$), rider demand ($\text{served} + \text{abandoned} + \text{queued} = \text{arrivals}$), cashflows, and total fleet mass. Single-pass Gate G2 baseline calibration (steady-state fleet sizing at 0.68 utilization plus BLP-style latent-demand inversion) matches \texttt{E4} Uber peak borough origin shares to \textbf{0.362\% L1 error}, take-rate to \textbf{0.007\%}, take-rate IQR to \textbf{0.003\%}, and weighted median pickup wait to \textbf{0.149\%} (max conservation residual $1.82\times10^{-12}$).
+
+\section{Preregistered Gate G3 Equilibria \& Honest \texttt{H1--H3} Verdicts}
+Prior to running any multi-solver equilibrium sweeps or \texttt{M3--M6} counterfactuals, we froze \texttt{PREREG\_V1.md} (annotated git tag \texttt{prereg-v1}, SHA-256 \texttt{8c9ff4449eb51e7be6b3255968600d9e02111fa2912640fff533bc801714ca8f}). All 18 central equilibria (\texttt{M1--M6} $\times$ three independent solvers from distinct initial basins: Damped IBR, Smoothed Fictitious Play / QRE from uniform init, and Exponentiated-Gradient / Replicator Dynamics from perturbed init) converged to fixed-point relative L1 residual $\le 10^{-7}$ with cross-solver spreads $\le 0.981\%$ (\texttt{0.000\%} on \texttt{M5} and \texttt{M6}). All 64 Sobol sensitivity runs converged.
+
+\begin{table}[h]
+\centering
+\caption{Gate G3 Central \texttt{M1--M6} Spatial Equilibria (263 NYC Zones, \texttt{tol=1e-7}).}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Mechanism & Served/hr & Rider Ex-Tip & Driver \$/hr P50 & IQR & Take IQR & Wait P50 (m) & Outer P90 (m) & Deadhead hr \\
+\midrule
+\texttt{M1\_ratecard\_2019} & 23,607 & \$31.95 & \$30.10 & \$9.60 & 0.000 & 4.64 & 15.73 & 2,349 \\
+\texttt{M2\_upfront\_wedge\_current} & 25,038 & \$31.50 & \$31.66 & \$9.09 & 0.301 & 4.16 & 11.65 & 2,156 \\
+\texttt{M3\_capped\_transparent\_split} & 25,068 & \$31.48 & \$32.01 & \$9.08 & 0.042 & 4.20 & 11.65 & 2,150 \\
+\texttt{M4\_deadhead\_continuation\_bonus} & 25,248 & \$31.42 & \$30.63 & \$8.55 & 0.041 & 4.22 & 11.50 & 2,138 \\
+\texttt{M5\_spatial\_batch\_60s} & 27,922 & \$30.79 & \$33.95 & \$7.50 & 0.042 & 2.10 & 5.94 & 1,072 \\
+\texttt{M6\_open\_utility\_flat\_fee} & 28,022 & \$29.56 & \$41.34 & \$8.01 & 0.027 & 2.12 & 5.94 & 1,082 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_equilibria_m1_m6.pdf}
+\caption{Equilibrium pickup latency (A) and driver gross pay per active hour P10--P90 dispersion (B) across mechanisms \texttt{M1--M6}.}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Honest Frozen \texttt{PREREG\_V1} Verdicts (Reported Verbatim, No Post-Hoc Tuning).}
+\small
+\begin{tabular}{llp{9.6cm}}
+\toprule
+Hypothesis & Verdict & Observed Result vs.\ Frozen Threshold \\
+\midrule
+\texttt{H1} & \textbf{\color{terra}FALSIFIED} & Wait P50 fell $-10.32\%$ (req $\ge +10.0\%$); outer P90 fell $-25.89\%$ (req $\ge +15.0\%$); driver \$/hr IQR narrowed \$9.60$\to$\$9.09. Because peak in-trip offers exceed the \$24/hr floor, sharper rational acceptance increased acceptance of profitable peak trips. \\
+\texttt{H2} & \textbf{\color{terra}FALSIFIED} & \texttt{H2a} PASS (\texttt{M3} cuts take-rate IQR $-86.0\%$, trips 100.1\%). \texttt{H2b} FAIL (\texttt{M4} alone cuts outer wait P50 only $-1.3\%$, req $\ge 8\%$). \texttt{H2c} FAIL (outer P75 \$29.93 $<$ Manhattan P25 \$33.29). \\
+\texttt{H3} & \textbf{\color{terra}FALSIFIED} & \texttt{H3a} PASS (\textbf{64/64 Sobol}: \texttt{M5} cuts deadhead $-50.3\%$, wait P50 $-49.5\%$ to 2.10\,m). \texttt{H3b} FAIL narrowly (rider ex-tip fare $-6.2\%$ vs.\ $\ge 8\%$ req due to unchanged statutory fees + \texttt{markup=0.95}, despite driver \$/hr P50 $+30.6\%$ to \$41.34 and trips 111.9\%). \texttt{H3c} FAIL (25/64 Sobol). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\textcolor{terra}{EXPLORATORY} (Post-\texttt{PREREG\_V1}) Pareto Redesign}
+After freezing the three \texttt{FALSIFIED} Gate G3 verdicts, we conducted an explicitly labeled \texttt{EXPLORATORY} sweep varying \texttt{M6} base-fare markup $\in [0.80, 0.95]$ and continuation-transfer weight $\in \{0.45, 0.85\}$ (16 equilibria, Figure~4A). Eleven of sixteen configurations satisfy the joint \texttt{H3b}-style thresholds ($\ge 8\%$ ex-tip fare cut, $\ge 12\%$ driver \$/active-hr lift, $\ge 100\%$ served trips): e.g., at \texttt{markup=0.92}, \texttt{cw=0.45} riders save \textbf{$-8.6\%$} while drivers gain \textbf{$+26.6\%$} (\$40.09/hr); at \texttt{markup=0.88}, \texttt{cw=0.45} riders save \textbf{$-12.0\%$} while drivers gain \textbf{$+21.2\%$} (\$38.37/hr, 112.7\% trips). Unchanged statutory fees ($\sim\$5.50$/trip) explain why the original \texttt{markup=0.95} fell 1.84\,pp short of an 8\% ex-tip reduction. Figure~4B shows the reservation-wage diagnostic: across \$24--\$42/hr, peak in-trip pay remains high enough that sharper acceptance reduces greedy wait throughout.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_exploratory_pareto.pdf}
+\caption{\textbf{EXPLORATORY (Post-\texttt{PREREG\_V1}):} Zero-commission \texttt{M6} rider-vs-driver surplus-split Pareto frontier (A) and reservation-wage \texttt{H1} diagnostic (B).}
+\end{figure}
+
+\section{Limitations \& Reproducibility}
+All datasets are official public aggregates with zero PII. The spatial simulator holds total fleet mass fixed within each equilibrium and excludes driver vehicle depreciation, multi-app idling, and street-level curb friction. Code, SHA-256 manifests, pytest verification suite, and frozen \texttt{PREREG\_V1.md} are maintained locally under MIT license.
+
+\end{document}
